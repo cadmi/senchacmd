@@ -1,15 +1,15 @@
-FROM eclipse-temurin:8-jre
+FROM eclipse-temurin:21-jre-noble
 
-LABEL maintainer "Dmitry Ishutkin <cadmi@cadmi.ru>"
+LABEL maintainer="Dmitry Ishutkin <cadmi@cadmi.ru>"
 LABEL org.opencontainers.image.source=https://github.com/cadmi/senchacmd
 LABEL org.opencontainers.image.description="Docker image with Sencha Cmd"
 
-ENV VERSION=7.7.0.36
+ENV VERSION=8.1.0.61
 ENV PATH=/opt/Sencha/Cmd/${VERSION}:${PATH}
 ENV OPENSSL_CONF=/dev/null
 
 RUN apt-get update --yes && apt-get install --yes --no-install-recommends unzip \
-    && wget --no-check-certificate http://cdn.sencha.com/cmd/${VERSION}/no-jre/SenchaCmd-${VERSION}-linux-amd64.sh.zip \
+    && wget -nv https://cdn.sencha.com/cmd/${VERSION}/no-jre/SenchaCmd-${VERSION}-linux-amd64.sh.zip \
     && unzip SenchaCmd-${VERSION}-linux-amd64.sh.zip -d /tmp \
     && unlink SenchaCmd-${VERSION}-linux-amd64.sh.zip \
     && chmod +x /tmp/SenchaCmd-${VERSION}-linux-amd64.sh \
